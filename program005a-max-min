@@ -1,0 +1,222 @@
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        string again = "a";
+
+        while (again.ToLower() == "a")
+        {
+            Console.Clear();
+
+            Console.WriteLine("**************************************************");
+            Console.WriteLine("*************** PŘESÝPACÍ HODINY ****************");
+            Console.WriteLine("**************************************************");
+            Console.WriteLine("**************** Tobiáš Rojík *******************");
+            Console.WriteLine("**************************************************");
+
+            // Zadani vstupnich hodnot
+            int n;
+            Console.Write("Zadejte počet náhodných čísel: ");
+
+            while (!int.TryParse(Console.ReadLine(), out n) || n <= 0)
+            {
+                Console.Write("Zadejte kladné celé číslo: ");
+            }
+
+            int lowerBound;
+            Console.Write("Zadejte dolní hranici: ");
+
+            while (!int.TryParse(Console.ReadLine(), out lowerBound))
+            {
+                Console.Write("Zadejte celé číslo: ");
+            }
+
+            int upperBound;
+            Console.Write("Zadejte horní hranici: ");
+
+            while (!int.TryParse(Console.ReadLine(), out upperBound) || upperBound < lowerBound)
+            {
+                Console.Write("Horní hranice musí být větší nebo rovna dolní hranici: ");
+            }
+
+            // Generator nahodnych cisel
+            Random generator = new Random();
+
+            int[] cisla = new int[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                cisla[i] = generator.Next(lowerBound, upperBound + 1);
+            }
+
+            // Vypis nahodnych cisel
+            Console.WriteLine();
+            Console.WriteLine("Náhodná čísla:");
+
+            for (int i = 0; i < n; i++)
+            {
+                Console.Write(cisla[i] + "; ");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine();
+
+            // Hledani maxima a minima
+            int maximum = cisla[0];
+            int minimum = cisla[0];
+
+            int poziceMax = 0;
+            int poziceMin = 0;
+
+            int pocetMax = 0;
+            int pocetMin = 0;
+
+            // Nalezeni maxima a minima
+            for (int i = 0; i < n; i++)
+            {
+                if (cisla[i] > maximum)
+                {
+                    maximum = cisla[i];
+                    poziceMax = i;
+                }
+
+                if (cisla[i] < minimum)
+                {
+                    minimum = cisla[i];
+                    poziceMin = i;
+                }
+            }
+
+            // Pocitani poctu maxim a minim
+            Console.WriteLine("Maximum: " + maximum);
+            Console.WriteLine("Pozice prvního maxima: " + poziceMax);
+
+            Console.WriteLine("Minimum: " + minimum);
+            Console.WriteLine("Pozice prvního minima: " + poziceMin);
+
+            Console.WriteLine();
+
+            Console.ForegroundColor = ConsoleColor.Green;
+            Console.WriteLine("Počet maximálních hodnot: " + pocetMax);
+
+            Console.Write("Pozice všech maxim: ");
+
+            for (int i = 0; i < n; i++)
+            {
+                if (cisla[i] == maximum)
+                {
+                    pocetMax++;
+                    Console.Write(i + "; ");
+                }
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Počet maximálních hodnot: " + pocetMax);
+
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.Write("Pozice všech minim: ");
+
+            for (int i = 0; i < n; i++)
+            {
+                if (cisla[i] == minimum)
+                {
+                    pocetMin++;
+                    Console.Write(i + "; ");
+                }
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Počet minimálních hodnot: " + pocetMin);
+
+            Console.ResetColor();
+
+            // Vykresleni presypacich hodin
+            if (maximum >= 3)
+            {
+                Console.WriteLine();
+                Console.WriteLine("PŘESÝPACÍ HODINY:");
+                Console.WriteLine();
+
+                // Horni cast hodin
+                for (int i = 0; i < maximum / 2; i++)
+                {
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+
+                    for (int j = 0; j < i; j++)
+                    {
+                        Console.Write("  ");
+                    }
+
+                    for (int j = 0; j < maximum - (i * 2); j++)
+                    {
+                        Console.Write("* ");
+                    }
+
+                    Console.WriteLine();
+                }
+
+                if (maximum % 2 == 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+
+                    for (int i = 0; i < 2; i++)
+                    {
+                        for (int j = 0; j < maximum / 2; j++)
+                        {
+                            Console.Write("  ");
+                        }
+
+                        Console.WriteLine("* *");
+                    }
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+
+                    for (int j = 0; j < maximum / 2; j++)
+                    {
+                        Console.Write("  ");
+                    }
+
+                    Console.WriteLine("*");
+                }
+
+                // Dolni cast hodin
+                Console.ForegroundColor = ConsoleColor.Yellow;
+
+                for (int i = maximum / 2 - 1; i >= 0; i--)
+                {
+                    for (int j = 0; j < i; j++)
+                    {
+                        Console.Write("  ");
+                    }
+
+                    for (int j = 0; j < maximum - (i * 2); j++)
+                    {
+                        Console.Write("* ");
+                    }
+
+                    Console.WriteLine();
+                }
+
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine();
+                Console.WriteLine("Maximum je menší než 3, přesýpací hodiny nelze vykreslit.");
+            }
+
+            // Opakovani programu
+            Console.WriteLine();
+            Console.WriteLine("Pro opakování stiskněte klávesu A.");
+            Console.WriteLine("Jakoukoliv jinou klávesou program ukončíte.");
+            Console.Write("Chcete spustit znovu? : ");
+
+            again = Console.ReadLine() ?? "";
+        }
+    }
+}
