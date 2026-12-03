@@ -93,6 +93,56 @@ while(again.ToLower() == "a" )
     Console.WriteLine($"Minimum: {min}");
     Console.WriteLine($"Pozice prvního minima: {posMin}");
     Console.WriteLine("==============================================");
+    
+    // Převod maxima z desítkové do binární soustavy
+
+    Console.WriteLine();
+    Console.WriteLine("==============================================");
+    Console.WriteLine($"Převod maxima ({max}) do binární soustavy:");
+
+    if (max == 0)
+    {
+        // Ošetření případu, kdy je maximum rovno nule
+        Console.WriteLine("Binární zápis: 0");
+    }
+    else if (max < 0)
+    {
+        // Ošetření záporného čísla
+        Console.WriteLine("Záporné číslo se tímto postupem nepřevádí.");
+    }
+    else
+    {
+        // Pomocná proměnná – původní max zůstane zachováno
+        int cislo = max;
+
+        // Pole pro ukládání zbytků po dělení dvěma
+        int[] zbytky = new int[32];
+
+        int pocet = 0;
+
+        // Postupné dělení čísla dvěma
+        while (cislo > 0)
+        {
+            zbytky[pocet] = cislo % 2;
+            pocet++;
+
+            cislo = cislo / 2;
+        }
+
+        // Výpis zbytků v opačném pořadí
+        Console.Write("Binární zápis: ");
+
+        for (int i = pocet - 1; i >= 0; i--)
+        {
+            Console.Write(zbytky[i]);
+        }
+
+        Console.WriteLine();
+    }
+
+    Console.WriteLine("==============================================");
+    Console.WriteLine();
+
     Console.WriteLine();
 
     if (max >= 3)
