@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\aaa\\github-tr-is-2026-sk2\\program006a-10to2\\program006a-10to2.csproj",
+      "projectUniqueName": "C:\\aaa\\github-tr-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj",
       "projectName": "program006a-10to2",
-      "projectPath": "C:\\aaa\\github-tr-is-2026-sk2\\program006a-10to2\\program006a-10to2.csproj",
+      "projectPath": "C:\\aaa\\github-tr-is-2026-sk2\\IS-Programy\\program006a-10to2\\program006a-10to2.csproj",
       "packagesPath": "C:\\Users\\Uzivatel\\.nuget\\packages\\",
-      "outputPath": "C:\\aaa\\github-tr-is-2026-sk2\\program006a-10to2\\obj\\",
+      "outputPath": "C:\\aaa\\github-tr-is-2026-sk2\\IS-Programy\\program006a-10to2\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Uzivatel\\AppData\\Roaming\\NuGet\\NuGet.Config"
