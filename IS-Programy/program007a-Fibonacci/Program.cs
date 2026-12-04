@@ -11,7 +11,7 @@ while (again.ToLower() == "a")
     Console.Clear();
 
     Console.WriteLine("******************************************");
-    Console.WriteLine("**** Generátor - max a min + obrazec *****");
+    Console.WriteLine("************** Fibonacci *****************");
     Console.WriteLine("******************************************");
     Console.WriteLine("************ Tobiáš Rojík ****************");
     Console.WriteLine("******************************************");
